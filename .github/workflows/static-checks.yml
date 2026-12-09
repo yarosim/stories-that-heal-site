@@ -41,5 +41,6 @@ jobs:
       - name: Link check (lychee)
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --accept 200,206,403,429 --exclude 'buy\.stripe\.com' --exclude 'formsubmit\.co' --exclude 'example\.com' './**/*.html'
+          # Own-origin absolute URLs (canonical on pages added in this PR) 404 until merge.
+          args: --no-progress --accept 200,206,403,429 --exclude 'buy\.stripe\.com' --exclude 'formsubmit\.co' --exclude 'example\.com' --exclude '^https://yarosim\.github\.io/stories-that-heal-site/' './**/*.html'
           fail: true
